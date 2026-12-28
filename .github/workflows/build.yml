@@ -6,6 +6,9 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   plugin_test:
     name: asdf plugin test
@@ -17,6 +20,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: asdf_plugin_test
-        uses: asdf-vm/actions/plugin-test@v1
+        uses: asdf-vm/actions/plugin-test@b7bcd026f18772e44fe1026d729e1611cc435d47 # v4.0.1
         with:
+          # On a fork PR, the head branch belongs to the contributor’s repository.
+          giturl: ${{ github.event.pull_request.head.repo.clone_url }}
           command: pipectl version
