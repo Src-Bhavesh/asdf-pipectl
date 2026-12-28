@@ -15,32 +15,30 @@
 
 # Dependencies
 
-**TODO: adapt this section**
-
-- `bash`, `curl`, `tar`: generic POSIX utilities.
-- `SOME_ENV_VAR`: set this environment variable in your shell config to load the correct version of tool x.
+The plugin uses Bash, Git and curl to list releases and download the pipectl binary.
 
 # Install
 
-Plugin:
-```
+With [asdf 0.16 or later](https://asdf-vm.com/guide/upgrading-to-v0-16.html), add the plugin:
+
+```sh
 asdf plugin add pipectl
 # or
 asdf plugin add pipectl https://github.com/pipe-cd/asdf-pipectl.git
 ```
 
-pipectl:
-```
-# Show all installable versions
-asdf list-all pipectl
+Install pipectl and set the default version for your user:
 
-# Install specific version
+```sh
+# List available versions
+asdf list all pipectl
+
+# Install the latest stable release
 asdf install pipectl latest
 
-# Set a version globally (on your ~/.tool-versions file)
-asdf global pipectl latest
+# Write the version to ~/.tool-versions
+asdf set -u pipectl latest
 
-# Now pipectl commands are available
 pipectl --help
 ```
 
